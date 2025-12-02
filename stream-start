@@ -1,0 +1,164 @@
+import React, { useState, useEffect } from 'react';
+import { Sparkles, Zap, Star } from 'lucide-react';
+
+export default function StartingSoon() {
+  const [dots, setDots] = useState('');
+  const [particles, setParticles] = useState([]);
+
+  useEffect(() => {
+    // Animation des points
+    const dotsInterval = setInterval(() => {
+      setDots(prev => prev.length >= 3 ? '' : prev + '.');
+    }, 500);
+
+    // Générer des particules aléatoires
+    const particleInterval = setInterval(() => {
+      const newParticle = {
+        id: Math.random(),
+        x: Math.random() * 100,
+        y: Math.random() * 100,
+        size: Math.random() * 4 + 2,
+        duration: Math.random() * 3 + 2
+      };
+      setParticles(prev => [...prev.slice(-20), newParticle]);
+    }, 300);
+
+    return () => {
+      clearInterval(dotsInterval);
+      clearInterval(particleInterval);
+    };
+  }, []);
+
+  return (
+    <div className="relative w-full h-screen bg-gradient-to-br from-purple-400 via-blue-300 to-pink-400 overflow-hidden">
+      {/* Particules flottantes */}
+      {particles.map(particle => (
+        <div
+          key={particle.id}
+          className="absolute rounded-full bg-white opacity-60 animate-float"
+          style={{
+            left: `${particle.x}%`,
+            top: `${particle.y}%`,
+            width: `${particle.size}px`,
+            height: `${particle.size}px`,
+            animationDuration: `${particle.duration}s`
+          }}
+        />
+      ))}
+
+      {/* Cercles décoratifs animés */}
+      <div className="absolute top-20 left-20 w-64 h-64 bg-purple-300 rounded-full opacity-30 blur-3xl animate-pulse"></div>
+      <div className="absolute bottom-20 right-20 w-96 h-96 bg-pink-300 rounded-full opacity-30 blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+      <div className="absolute top-1/2 left-1/2 w-80 h-80 bg-blue-300 rounded-full opacity-20 blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
+
+      {/* Contenu principal */}
+      <div className="relative z-10 flex flex-col items-center justify-center h-full text-white px-4">
+        {/* Icônes décoratives */}
+        <div className="absolute top-32 left-1/4 animate-bounce" style={{ animationDelay: '0s', animationDuration: '2s' }}>
+          <Sparkles size={32} className="text-yellow-300" />
+        </div>
+        <div className="absolute top-40 right-1/4 animate-bounce" style={{ animationDelay: '0.5s', animationDuration: '2.5s' }}>
+          <Star size={28} className="text-pink-300" />
+        </div>
+        <div className="absolute bottom-40 left-1/3 animate-bounce" style={{ animationDelay: '1s', animationDuration: '2.2s' }}>
+          <Zap size={30} className="text-blue-300" />
+        </div>
+
+        {/* Titre principal */}
+        <div className="mb-8 animate-fade-in">
+          <h1 className="text-7xl md:text-9xl font-black text-center mb-4 animate-glow bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-600 bg-clip-text text-transparent drop-shadow-2xl">
+            J'ARRIVE
+          </h1>
+          <h2 className="text-5xl md:text-7xl font-black text-center animate-glow bg-gradient-to-r from-purple-600 via-blue-500 to-pink-500 bg-clip-text text-transparent drop-shadow-2xl">
+            TOUT LE MONDE !
+          </h2>
+        </div>
+
+        {/* Message de chargement */}
+        <div className="mt-8 text-2xl md:text-3xl font-bold text-center animate-pulse text-gray-800 drop-shadow-lg">
+          Le stream commence dans quelques instants{dots}
+        </div>
+
+        {/* Barre de chargement stylée */}
+        <div className="mt-12 w-full max-w-md">
+          <div className="h-3 bg-white bg-opacity-30 rounded-full overflow-hidden backdrop-blur">
+            <div className="h-full bg-gradient-to-r from-purple-500 via-pink-500 to-yellow-500 rounded-full animate-loading"></div>
+          </div>
+        </div>
+
+        {/* Message en bas */}
+        <div className="absolute bottom-12 text-center">
+          <p className="text-xl text-gray-800 mb-2 font-semibold">Prépare ton café ☕</p>
+          <p className="text-sm text-gray-700">On se retrouve dans quelques secondes !</p>
+        </div>
+      </div>
+
+      <style jsx>{`
+        @keyframes float {
+          0%, 100% {
+            transform: translateY(0) translateX(0);
+            opacity: 0;
+          }
+          10% {
+            opacity: 0.6;
+          }
+          90% {
+            opacity: 0.6;
+          }
+          100% {
+            transform: translateY(-100vh) translateX(20px);
+            opacity: 0;
+          }
+        }
+
+        @keyframes glow {
+          0%, 100% {
+            filter: brightness(1) drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+          }
+          50% {
+            filter: brightness(1.3) drop-shadow(0 0 40px rgba(255, 255, 255, 0.8));
+          }
+        }
+
+        @keyframes loading {
+          0% {
+            width: 0%;
+          }
+          50% {
+            width: 70%;
+          }
+          100% {
+            width: 95%;
+          }
+        }
+
+        @keyframes fade-in {
+          from {
+            opacity: 0;
+            transform: scale(0.9);
+          }
+          to {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+
+        .animate-float {
+          animation: float linear infinite;
+        }
+
+        .animate-glow {
+          animation: glow 3s ease-in-out infinite;
+        }
+
+        .animate-loading {
+          animation: loading 4s ease-in-out infinite;
+        }
+
+        .animate-fade-in {
+          animation: fade-in 1s ease-out;
+        }
+      `}</style>
+    </div>
+  );
+}
